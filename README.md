@@ -24,7 +24,18 @@ Um frontend desenvolvido em Streamlit para consumir a API do Agent IA.
    cd agent-ia-live-frontend
    ```
 
-3. Instale as dependências:
+3. Copie o arquivo de exemplo de variáveis de ambiente:
+   ```bash
+   cp .env.example .env
+   ```
+
+4. Edite o arquivo `.env` e configure suas variáveis:
+   ```bash
+   # Edite o arquivo .env com seus valores
+   API_CODE=seu_codigo_da_api_aqui
+   ```
+
+5. Instale as dependências:
    ```bash
    pip install -r requirements.txt
    ```
@@ -54,6 +65,26 @@ Um frontend desenvolvido em Streamlit para consumir a API do Agent IA.
 - Dashboard de análise de dados em tempo real
 - API REST para gerenciamento de usuários
 
+## ⚙️ Configuração das Variáveis de Ambiente
+
+O projeto usa variáveis de ambiente para configuração. Todas as configurações estão no arquivo `.env`:
+
+| Variável | Descrição | Valor Padrão |
+|----------|-----------|--------------|
+| `API_URL` | URL da API do Agent IA | `https://guruarchtech.azurewebsites.net/api/agent` |
+| `API_CODE` | Código de acesso da API | *(obrigatório)* |
+| `REQUEST_TIMEOUT` | Timeout das requisições (segundos) | `60` |
+| `PAGE_TITLE` | Título da página Streamlit | `Agent IA - Frontend` |
+| `PAGE_ICON` | Ícone da página | `🤖` |
+| `LAYOUT` | Layout da página | `wide` |
+| `DEFAULT_EXAMPLES` | Exemplos pré-definidos (separados por vírgula) | Ver `.env.example` |
+
+### 🔐 Segurança
+
+- O arquivo `.env` contém informações sensíveis e **não deve ser commitado**
+- Use o arquivo `.env.example` como referência
+- Em produção, configure as variáveis diretamente no ambiente
+
 ## 🔧 Configuração da API
 
 A aplicação está configurada para usar a seguinte API:
@@ -65,10 +96,13 @@ A aplicação está configurada para usar a seguinte API:
 ```
 agent-ia-live-frontend/
 ├── app.py              # Aplicação principal Streamlit
-├── config.py           # Configurações da API e interface
+├── config.py           # Configurações usando variáveis de ambiente
 ├── demo.py             # Demonstração simples da API
 ├── test_api.py         # Script de teste completo da API
+├── run.sh              # Script de instalação e execução
 ├── requirements.txt    # Dependências do Python
+├── .env                # Variáveis de ambiente (não commitado)
+├── .env.example        # Exemplo de variáveis de ambiente
 ├── .gitignore         # Arquivos ignorados pelo Git
 └── README.md          # Este arquivo
 ```
