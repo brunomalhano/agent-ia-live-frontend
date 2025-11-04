@@ -7,11 +7,16 @@ Este script demonstra como usar a API de forma programática
 import requests
 import json
 import sys
-from config import API_URL, API_CODE, REQUEST_TIMEOUT
+import os
+from dotenv import load_dotenv
 
-# Usar configurações do arquivo config.py
-URL = API_URL
-CODE = API_CODE
+# Carregar variáveis de ambiente
+load_dotenv()
+
+# Usar configurações do arquivo .env
+URL = os.getenv("API_URL", "https://guruarchtech.azurewebsites.net/api/agent")
+CODE = os.getenv("API_CODE", "")
+REQUEST_TIMEOUT = int(os.getenv("REQUEST_TIMEOUT", "60"))
 
 def test_api(problem, critic=True):
     """

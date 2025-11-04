@@ -6,7 +6,11 @@ Exemplo simples de como consumir a API
 
 import requests
 import json
-from config import API_URL, API_CODE
+import os
+from dotenv import load_dotenv
+
+# Carregar variáveis de ambiente
+load_dotenv()
 
 def demo_api():
     """
@@ -15,9 +19,9 @@ def demo_api():
     print("🤖 Demonstração da API Agent IA")
     print("=" * 40)
     
-    # Configuração
-    url = API_URL
-    code = API_CODE
+    # Configuração do .env
+    url = os.getenv("API_URL", "https://guruarchtech.azurewebsites.net/api/agent")
+    code = os.getenv("API_CODE", "")
     
     # Problema de exemplo
     problem = "Chatbot de suporte usando IA generativa"

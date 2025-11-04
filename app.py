@@ -2,10 +2,28 @@ import streamlit as st
 import requests
 import json
 import time
-from config import (
-    API_URL, API_CODE, REQUEST_TIMEOUT, 
-    PAGE_TITLE, PAGE_ICON, LAYOUT, DEFAULT_EXAMPLES
+import os
+from dotenv import load_dotenv
+
+# Carregar variáveis de ambiente
+load_dotenv()
+
+# Configurações da API
+API_URL = os.getenv("API_URL", "https://guruarchtech.azurewebsites.net/api/agent")
+API_CODE = os.getenv("API_CODE", "")
+REQUEST_TIMEOUT = int(os.getenv("REQUEST_TIMEOUT", "60"))
+
+# Configurações da interface
+PAGE_TITLE = os.getenv("PAGE_TITLE", "Agent IA - Frontend")
+PAGE_ICON = os.getenv("PAGE_ICON", "🤖")
+LAYOUT = os.getenv("LAYOUT", "wide")
+
+# Exemplos padrão
+DEFAULT_EXAMPLES_STR = os.getenv(
+    "DEFAULT_EXAMPLES", 
+    "Chatbot de suporte usando IA generativa,Sistema de recomendação de produtos,Automatização de processo de vendas,Dashboard de análise de dados em tempo real,API REST para gerenciamento de usuários"
 )
+DEFAULT_EXAMPLES = [example.strip() for example in DEFAULT_EXAMPLES_STR.split(",")]
 
 # Configuração da página
 st.set_page_config(
@@ -54,7 +72,7 @@ def format_response(response_data):
     return str(response_data)
 
 # Interface principal
-st.title("🤖 Agent IA - Frontend")
+st.title(f"{PAGE_ICON} {PAGE_TITLE}")
 st.markdown("---")
 
 # Sidebar com informações

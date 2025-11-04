@@ -95,8 +95,7 @@ A aplicação está configurada para usar a seguinte API:
 
 ```
 agent-ia-live-frontend/
-├── app.py              # Aplicação principal Streamlit
-├── config.py           # Configurações usando variáveis de ambiente
+├── app.py              # Aplicação principal Streamlit (com configurações do .env)
 ├── demo.py             # Demonstração simples da API
 ├── test_api.py         # Script de teste completo da API
 ├── run.sh              # Script de instalação e execução
@@ -110,14 +109,7 @@ agent-ia-live-frontend/
 ## 🔧 Arquivos do projeto
 
 ### `app.py`
-Aplicação principal do Streamlit com interface web completa.
-
-### `config.py`
-Arquivo de configuração centralizando:
-- URL e código da API
-- Timeout de requisições
-- Configurações da interface
-- Exemplos padrão
+Aplicação principal do Streamlit com interface web completa. Carrega todas as configurações diretamente do arquivo `.env`.
 
 ### `demo.py`
 Script simples para demonstrar o uso básico da API:
